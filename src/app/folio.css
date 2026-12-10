@@ -69,3 +69,27 @@
 .demo-options { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
 .demo-options button { cursor: pointer; border: 1px solid #8794a6; border-radius: .4rem; padding: .5rem .7rem; }
 .demo-options button[aria-pressed=true] { background: #dce9ff; color: #152942; }
+.name-button { cursor: pointer; position: relative; text-decoration: underline dotted #acbad3 2px; text-underline-offset: .13em; }
+.name-button:hover { text-decoration-style: solid; }
+.contact-card:popover-open {
+  position: fixed; inset: 50% auto auto 50%; transform: translate(-50%,-50%);
+  background: #fffdf7; color: #243554; border: 1px solid #94a6bd; border-radius: .55rem;
+  box-shadow: 0 1rem 4rem #1d315333; width: min(20rem,calc(100% - 2.5rem)); padding: 1.3rem; z-index: 5;
+}
+.contact-card::backdrop { background: #14294326; backdrop-filter: blur(2px); }
+.contact-card header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .8rem; font: 1.55rem Georgia,serif; }
+.contact-card button { cursor: pointer; }
+.contact-card header button { min-width: 2.5rem; }
+.contact-card nav { border-top: 1px dashed #b8c4d2; padding-top: 1rem; margin-top: 1rem; align-items: baseline; }
+.contact-card nav button { color: var(--blue); text-decoration: underline; }
+.contact-card [role=status]:not(:empty) { display: block; margin-top: .8rem; font-size: .9rem; }
+.metro-scene .sky-switch { display: block; width: 100%; padding: 0; position: relative; background: linear-gradient(to bottom,#fbfcfd,#f3f6f9); }
+.metro-scene .sky-switch:focus-visible { outline-offset: -4px; }
+.sky-hint { position: absolute; right: max(1rem,calc((100% - 55rem)/2)); top: .4rem; background: #fbfcfd; border: 1px solid #c7d3e2; border-radius: 2rem; padding: .35rem .8rem; font: .8rem var(--font-num-family); }
+.metro-scene .moon, .metro-scene .stars { opacity: 0; }
+.metro-scene[data-night=true] .sky-switch { background: linear-gradient(#17294c,#657c9c); }
+.metro-scene[data-night=true] .sun { opacity: 0; }
+.metro-scene[data-night=true] :is(.moon,.stars) { opacity: 1; }
+.metro-scene[data-night=true] .window-light { fill: #ffdd8c; }
+.metro-scene[data-night=true] .building { fill: #506782; }
+.metro-scene[data-night=true] .hills { fill: #73889e; }
