@@ -1,7 +1,4 @@
-"use client";
-
 import { WindLeaves } from "./WindLeaves";
-import { usePreference } from "./SiteWeather";
 
 function Tree({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
   return <g transform={`translate(${x} ${y}) scale(${scale})`} stroke="#516f77" strokeWidth="1.6">
@@ -20,9 +17,7 @@ function Coach({ x }: { x: number }) {
 }
 
 export function MetroScene() {
-  const [night, toggleNight] = usePreference("night");
   return <figure className="metro-scene">
-    <button className="sky-switch" type="button" onClick={toggleNight} aria-pressed={night} aria-label="Night theme, switch the sky and portfolio colors">
     <svg viewBox="0 0 1200 208" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An illustrated metro train travels above the trees and rooftops of Bengaluru.">
       <defs><pattern id="windows" width="14" height="13" patternUnits="userSpaceOnUse"><rect x="4" y="4" className="window-light" width="5" height="5" fill="#c3d2dc"/></pattern></defs>
       <g className="stars" fill="#fff1c9">{Array.from({length:58},(_,i) => <circle key={i} cx={(i*173+22)%1200} cy={(i*41+9)%93} r={i%5 === 0 ? 1.9 : 1.1} style={{animationDelay: -(i%7)+"s"}}/>)}</g>
@@ -47,7 +42,5 @@ export function MetroScene() {
       <g transform="translate(0,112)"><g className="train"><Coach x={0}/><Coach x={78}/><Coach x={156}/></g></g>
       <path d="M0 196q170-10 303-2t280 0 303 1 314-2v15H0Z" fill="#c0d1ba"/>
     </svg>
-    <span className="sky-hint">{night ? "Switch to daylight" : "Switch to moonlight"}</span>
-    </button>
   </figure>;
 }
