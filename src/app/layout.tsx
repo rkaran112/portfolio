@@ -57,6 +57,23 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+// Apply the visitor's theme before the page paints.
+const initialAppearance = `
+  (() => {
+    const hour = new Date().getHours();
+    let night = hour < 6 || hour >= 18;
+    let paused = false;
+    try {
+      const saved = localStorage.getItem("folio-night");
+      if (saved === "true" || saved === "false") night = saved === "true";
+      paused = localStorage.getItem("folio-paused") === "true";
+    } catch { /* Use the local clock when storage is unavailable. */ }
+    document.documentElement.dataset.night = String(night);
+    document.documentElement.dataset.paused = String(paused);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", night ? "#101b2d" : "#fbfcfd");
+  })();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -66,7 +83,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#fbfcfd" suppressHydrationWarning />
-        <script dangerouslySetInnerHTML={{ __html: `try{for(const key of ["night","paused"]){document.documentElement.dataset[key]=String(localStorage.getItem("folio-"+key)==="true")}if(document.documentElement.dataset.night==="true"){document.querySelector('meta[name="theme-color"]').content="#101b2d"}}catch{}` }} />
+        <script dangerouslySetInnerHTML={{ __html: initialAppearance }} />
       </head>
       <body className="paper" id="top">
         <Weather />
