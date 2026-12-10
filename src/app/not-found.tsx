@@ -8,11 +8,11 @@ export default function NotFound() {
       {/* not-found.js cannot export metadata, so the title is set here;
           React hoists it into <head>. */}
       <title>Page not found · R. Karan</title>
-      <p className="font-num text-sm text-white/55">404</p>
+      <p className="font-num text-sm text-slate-600">404</p>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
         That page doesn&rsquo;t exist.
       </h1>
-      <p className="mt-5 max-w-md text-base text-white/70">
+      <p className="mt-5 max-w-md text-base text-slate-700">
         The link may be old, or a project may have been renamed.
       </p>
       <Link

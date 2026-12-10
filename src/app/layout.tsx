@@ -1,24 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, Martian_Mono } from "next/font/google";
-import { Backdrop, NoiseFilter } from "@/components/aura/Backdrop";
-import { Navbar } from "@/components/sections/Navbar";
-import { SiteFooter } from "@/components/sections/SiteFooter";
+import Link from "next/link";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, NAME } from "@/lib/content";
 import "./globals.css";
-
-// One typeface for everything except numbers.
-const sans = Inter({
-  variable: "--font-sans-family",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
-
-// The one exception to the single-family rule: every number is set here, so
-// animated counters resolve without a pixel of jitter.
-const num = Martian_Mono({
-  variable: "--font-num-family",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
+import "./folio.css";
 
 const FALLBACK_SITE_URL = "https://portfolio-karan-r.vercel.app";
 
@@ -76,35 +60,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${sans.variable} ${num.variable}`}>
-      <body>
-        {/* overflow-x-clip rather than -hidden: `hidden` turns this element into
-            a scroll container, which breaks smooth scrolling and scroll-margin. */}
-        {/* Sections fade in as they scroll into view, which needs JavaScript.
-            Without it they would stay invisible, so show them as they are. */}
-        <noscript>
-          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-        <div className="relative min-h-screen overflow-x-clip bg-[#0c0c0c] text-white">
-          <Backdrop />
-          <NoiseFilter />
-          {/* Landmarks live here so every route gets them: skip link, header,
-              main, footer. The nav sits in the layout so the project detail
-              pages are navigable too, not just reachable by the back link. */}
-          <div className="relative z-40">
-            <a
-              href="#content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-black"
-            >
-              Skip to content
-            </a>
-            <header>
-              <Navbar />
-            </header>
-            <main id="content">{children}</main>
-            <SiteFooter />
-          </div>
-        </div>
+    <html lang="en">
+      <body className="paper" id="top">
+        <a className="skip" href="#content">Skip to content</a>
+        <header className="mast">
+          <Link href="/" className="signature">{NAME}</Link>
+          <nav aria-label="Primary">
+            <Link href="/#projects">Work</Link>
+            <Link href="/#background">Background</Link>
+            <a href={`mailto:${EMAIL}`}>Email</a>
+          </nav>
+        </header>
+        <main id="content">{children}</main>
+        <footer className="folio-footer" id="contact">
+          <span>{NAME} · Bengaluru</span>
+          <nav aria-label="Contact"><a href={GITHUB_URL}>GitHub</a><a href={LINKEDIN_URL}>LinkedIn</a><a href={`mailto:${EMAIL}`}>Email</a></nav>
+        </footer>
       </body>
     </html>
   );

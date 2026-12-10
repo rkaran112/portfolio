@@ -414,6 +414,11 @@ export interface Supporting {
 
 export const supporting: Supporting[] = [
   {
+    name: "DistilGPT2 with LoRA",
+    note: "I fine-tuned a text generator on WikiText-2 with lightweight adapters and tested it with prompts in a Colab notebook.",
+    repo: repo("finetune_distilGPT"),
+  },
+  {
     name: "selection-bias-audit",
     note: "A credit-risk study on LendingClub data: 2.26 million funded loans against 27.6 million declined applications, asking how much a scorecard is skewed by only seeing the loans that were approved.",
     repo: repo("selection-bias-audit"),
