@@ -1,7 +1,9 @@
 import { Weather, MotionSwitch, ThemeSwitch } from "@/components/SiteWeather";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, NAME } from "@/lib/content";
+import { ContactCard } from "@/components/ContactCard";
+import { MetroScene } from "@/components/MetroScene";
+import { NAME } from "@/lib/content";
 import "./globals.css";
 import "./folio.css";
 
@@ -74,16 +76,13 @@ export default function RootLayout({
           <nav aria-label="Primary">
             <Link href="/demos">Demos</Link>
             <Link href="/archive">Archive</Link>
-            <a href={`mailto:${EMAIL}`}>Email</a>
-            <ThemeSwitch />
+            <button id="contact" popoverTarget="karan-contact">Contact</button>
+            <span className="scene-controls"><ThemeSwitch /><MotionSwitch /></span>
           </nav>
         </header>
+        <ContactCard />
         <main id="content">{children}</main>
-        <footer className="folio-footer" id="contact">
-          <span>{NAME} · Bengaluru</span>
-          <MotionSwitch />
-          <nav aria-label="Contact"><a href={GITHUB_URL}>GitHub</a><a href={LINKEDIN_URL}>LinkedIn</a><a href={`mailto:${EMAIL}`}>Email</a></nav>
-        </footer>
+        <footer className="scene-footer"><MetroScene /></footer>
       </body>
     </html>
   );

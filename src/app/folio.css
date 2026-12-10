@@ -10,12 +10,12 @@
 .paper :focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
 .skip { position: absolute; left: 1rem; top: -5rem; }
 .skip:focus { top: 1rem; background: white; z-index: 4; }
-.mast, .folio-footer, .sheet { max-width: 55rem; width: calc(100% - 3rem); margin-inline: auto; }
-.mast, .folio-footer, .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.mast, .sheet { max-width: 55rem; width: calc(100% - 3rem); margin-inline: auto; }
+.mast, .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .mast { padding-block: 1.45rem; border-bottom: 1px solid var(--line); }
 .signature { font: italic bold 1.45rem Georgia, serif; color: var(--blue); }
 .paper nav, .intro-links { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
-.mast nav, .folio-footer, .intro-links, .section-head > a { font-size: .925rem; }
+.mast nav, .intro-links, .section-head > a { font-size: .925rem; }
 .intro { max-width: 42rem; width: calc(100% - 3rem); margin: clamp(4rem,9vw,8rem) auto clamp(4rem,8vw,7rem); }
 .byline, .field { color: #51617b; font: .875rem/1.6 var(--font-num-family); }
 .byline span { padding-inline: .4rem; color: #91a0bc; }
@@ -23,7 +23,7 @@
 .intro em { color: var(--blue); }
 .intro p { font: normal clamp(1.21rem,2vw,1.5rem)/1.55 Georgia, serif; margin: 1rem 0; }
 .intro-links { margin-top: 1.8rem; }
-.intro a, .sheet a:not([class]), .folio-footer a { color: var(--blue); text-decoration: underline; text-decoration-color: #9baccd; text-underline-offset: .19em; }
+.intro a, .sheet a:not([class]) { color: var(--blue); text-decoration: underline; text-decoration-color: #9baccd; text-underline-offset: .19em; }
 .paper a:hover { text-decoration: underline; text-decoration-color: currentColor; }
 .sheet > section { padding: 2rem 0 3rem; border-top: 1px solid var(--line); }
 .sheet h2, .case-name { font-family: Georgia, serif; }
@@ -34,20 +34,17 @@
 .work-row p, .archive p { line-height: 1.6; color: #495260; margin-top: .32rem; }
 .sheet summary { cursor: pointer; color: var(--blue); padding: 1.2rem 0; }
 .archive { list-style: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem 2rem; }
-.folio-footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.8rem; flex-wrap: wrap; }
 .case-study { padding-block: 2rem 4rem; }
 @media(max-width: 600px) {
-  .mast, .sheet, .intro, .folio-footer { width: calc(100% - 2.5rem); }
+  .mast, .sheet, .intro { width: calc(100% - 2.5rem); }
   .mast nav { gap: 1rem; }
   .work-row, .archive { grid-template-columns: 1fr; gap: .45rem; }
   .archive { gap: 1rem; }
 }
-.landing { min-height: min(49rem, calc(100svh - 5rem)); display: flex; flex-direction: column; justify-content: space-between; }
 .landing .intro { margin-block: clamp(2rem,6vh,5rem) 2rem; }
 .archive-link { display: inline-block; margin-top: .7rem; }
-.metro-scene { max-width: 90rem; width: 100%; margin: 0 auto; overflow: hidden; }
+.metro-scene { width: 100%; margin: 0 auto; overflow: hidden; }
 .metro-scene svg { width: 100%; height: clamp(9rem,16vw,15rem); display: block; }
-.metro-scene figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: min(55rem,calc(100% - 3rem)); margin: auto; color: #51617b; font: .82rem/1.4 var(--font-num-family); padding: .4rem 0; }
 .metro-scene button { padding: .5rem .2rem; text-decoration: underline; cursor: pointer; color: var(--blue); }
 .train { transform: translateX(47%); animation: metro-crossing 22s linear infinite; animation-delay: -10s; }
 .clouds { animation: drift 20s ease-in-out infinite alternate; }
@@ -83,7 +80,7 @@
 .contact-card nav { border-top: 1px dashed #b8c4d2; padding-top: 1rem; margin-top: 1rem; align-items: baseline; }
 .contact-card nav button { color: var(--blue); text-decoration: underline; }
 .contact-card [role=status]:not(:empty) { display: block; margin-top: .8rem; font-size: .9rem; }
-.metro-scene .sky-switch { display: block; width: 100%; padding: 0; position: relative; background: linear-gradient(to bottom,#fbfcfd,#f3f6f9); }
+.metro-scene .sky-switch { display: block; width: 100%; padding: 0; position: relative; background: linear-gradient(to bottom,#fbfcfd 1%,#e5f2f4 48%,#f8e4cd); }
 .metro-scene .sky-switch:focus-visible { outline-offset: -4px; }
 .sky-hint { position: absolute; right: max(1rem,calc((100% - 55rem)/2)); top: .4rem; background: #fbfcfd; border: 1px solid #c7d3e2; border-radius: 2rem; padding: .35rem .8rem; font: .8rem var(--font-num-family); }
 .metro-scene .moon, .metro-scene .stars { opacity: 0; }
@@ -101,31 +98,30 @@ html[data-night=true] .paper {
   --color-slate-600: #b5c6df; --color-slate-700: #c7d3e4;
   --color-slate-800: #d8e7ff; --color-slate-300: #465975;
 }
-html[data-night=true] :is(.byline,.field,.work-row p,.archive p,.metro-scene figcaption) { color: #b5c6df; }
+html[data-night=true] :is(.byline,.field,.work-row p,.archive p) { color: #b5c6df; }
 html[data-night=true] :is(.contact-card:popover-open,.demo-page select,.sky-hint,.skip:focus) { background: #1b2c45; color: #e4edff; border-color: #617594; }
 html[data-night=true] .demo-stage { background: #192a42; box-shadow: inset 0 0 0 1px #364c6c; }
 html[data-night=true] .metro-scene .sky-switch { background: linear-gradient(#101b2d,#405775); }
 html[data-night=true] .canopy { fill: #57726d; }
-.paper { min-height: 100svh; isolation: isolate; }
+.paper { min-height: 100svh; isolation: isolate; display:flex; flex-direction:column; }
+.paper > main { flex: 1 0 auto; }
+.scene-footer { flex: none; }
 .mast nav { align-items: center; }
 .theme-toggle { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--line); border-radius: 50%; color: var(--blue); cursor: pointer; }
 .motion-switch { color: var(--blue); cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .weather { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .gust,.meteor { position: absolute; opacity: 0; }
-.gust { width: clamp(5rem,13vw,11rem); color: #779aa3; stroke-width: 1.4; }
-.gust-0 { top: 12%; left: 3%; }
-.gust-1 { top: 38%; right: 14%; --offset: -5s; }
-.gust-2 { top: 68%; left: 6%; --offset: -8s; }
+.gust { width:clamp(6.5rem,15vw,13.5rem); overflow:visible; }
 .meteor { width: clamp(3rem,8vw,6rem); height: 2px; background: linear-gradient(90deg,transparent,#b5cefa 75%,#fff); border-radius: 100%; }
 .meteor-0 { top: 6%; left: 15%; }
 .meteor-1 { top: 22%; right: 16%; --offset: -6s; }
 .meteor-2 { top: 54%; left: 5%; --offset: -9s; }
-@keyframes passing-wind { 0% { opacity:0; transform:translate(-45%,8px); } 8% { opacity:.48; } 24%,100% { opacity:0; transform:translate(65%,-5px); } }
+@keyframes passing-wind { 0% { opacity:0; transform:translate(-45%,8px); } 12% { opacity:.72; } 35% { opacity:.58; transform:translate(30%,-12px); } 62%,100% { opacity:0; transform:translate(88%,3px); } }
 @keyframes shooting-star { 0% { opacity:0; transform:rotate(32deg) translateX(-60%); } 3% { opacity:.95; } 12%,100% { opacity:0; transform:rotate(32deg) translateX(230%); } }
 @keyframes branches { 0%,26%,100% { transform:rotate(0); } 9% { transform:rotate(3deg); } 17% { transform:rotate(-1deg); } }
 @keyframes surface-in { from { opacity:.5; translate:0 4px; } to { opacity:1; translate:0; } }
 @media(prefers-reduced-motion:no-preference) {
-  html:not([data-night=true]) .gust { animation: passing-wind 11s ease-out var(--offset, 0s) infinite; }
+  html:not([data-night=true]) .gust { animation: passing-wind 9s ease-out var(--offset, 0s) infinite; }
   html:not([data-night=true]) .canopy { transform-box: fill-box; transform-origin: center bottom; animation: branches 11s ease-in-out infinite; }
   html[data-night=true] .meteor { animation: shooting-star 13s ease-in var(--offset, 0s) infinite; }
   .paper, .theme-toggle, .sky-hint { transition: background-color .35s, color .23s, border-color .23s; }
@@ -134,7 +130,7 @@ html[data-night=true] .canopy { fill: #57726d; }
   .demo-stage, .contact-card:popover-open { animation: surface-in .22s ease-out; }
   .paper nav a:hover { color: var(--blue); }
 }
-html[data-paused=true] :is(.weather *,.metro-scene *) { animation-play-state: paused; }
+
 @media(max-width:520px) { .mast { align-items:center; } .mast nav { gap:.65rem; } }
 .data-demo > small { display:block; color:#b2cbe8; font: .83rem var(--font-num-family); margin-bottom:1rem; }
 .sample-table { overflow-x:auto; margin:1rem 0; }
@@ -144,3 +140,26 @@ html[data-paused=true] :is(.weather *,.metro-scene *) { animation-play-state: pa
 .data-demo select { background:#23354f; color:white; border:1px solid #8ba2be; padding:.45rem .65rem; }
 .data-demo input[type=checkbox] { accent-color:#afd8fe; margin-right:.4rem; }
 .data-demo label { display:block; margin-bottom:.45rem; }
+.mast { flex-wrap:wrap; }
+.scene-controls { display:inline-flex; align-items:center; gap:.3rem; }
+.motion-switch { display:inline-grid; place-items:center; width:2rem; height:2rem; border:1px solid var(--line); border-radius:50%; }
+.mast button[popoverTarget], .mast button[popovertarget] { cursor:pointer; }
+.contact-card a { color:var(--blue); text-decoration:underline; text-underline-offset:.15em; }
+.star-field { display:none; position:absolute; inset:0; }
+html[data-night=true] .star-field { display:block; }
+.star-field i { position:absolute; aspect-ratio:1; border-radius:50%; background:#d1e1ff; opacity:.45; }
+.star-field .bright-star { box-shadow:0 0 5px #93baf0; }
+.star-field .bright-star::after { content:""; position:absolute; inset:-2px 1px; background:#d1e1ff; border-radius:50%; }
+.leaf-stream { opacity:0; }
+html[data-night=true] .scene-wind { display:none; }
+@keyframes leaf-stream { 0% { opacity:0; transform:translate(-50px,9px); } 14% { opacity:.9; } 43% { transform:translate(58px,-10px); opacity:.85; } 78%,100% { opacity:0; transform:translate(155px,4px); } }
+@keyframes flutter { 0%,100% { transform:rotate(-18deg) scaleY(.65); } 50% { transform:rotate(36deg) scaleY(1); } }
+@keyframes twinkle { from { opacity:.25; } to { opacity:.88; } }
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-night=true]) .leaf-stream { animation:leaf-stream 8.5s ease-in-out infinite; }
+  html:not([data-night=true]) .flying-leaf { transform-box:fill-box; transform-origin:center; animation:flutter 1.85s ease-in-out infinite; }
+  html[data-night=true] :is(.star-field i,.metro-scene .stars circle) { animation:twinkle 4.8s ease-in-out infinite alternate; }
+}
+html[data-paused=true] :is(.weather *,.metro-scene *) { animation-play-state:paused; }
+@media(prefers-reduced-motion:reduce) { .motion-switch { display:none; } }
+@media(max-width:450px) { .mast { gap:.3rem; } .mast nav { gap:.6rem; } .scene-controls { gap:.1rem; } }

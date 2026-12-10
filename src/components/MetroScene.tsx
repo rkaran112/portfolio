@@ -1,5 +1,6 @@
 "use client";
 
+import { WindLeaves } from "./WindLeaves";
 import { usePreference } from "./SiteWeather";
 
 function Tree({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
@@ -24,7 +25,10 @@ export function MetroScene() {
     <button className="sky-switch" type="button" onClick={toggleNight} aria-pressed={night} aria-label="Night theme, switch the sky and portfolio colors">
     <svg viewBox="0 0 1200 208" preserveAspectRatio="xMidYMax slice" role="img" aria-label="An illustrated metro train travels above the trees and rooftops of Bengaluru.">
       <defs><pattern id="windows" width="14" height="13" patternUnits="userSpaceOnUse"><rect x="4" y="4" className="window-light" width="5" height="5" fill="#c3d2dc"/></pattern></defs>
-      <g className="stars" fill="#fff1c9">{[[140,15],[260,70],[387,29],[478,52],[680,36],[765,15],[999,30],[1090,62]].map(([x,y]) => <circle key={x} cx={x} cy={y} r="2"/>)}</g>
+      <g className="stars" fill="#fff1c9">{Array.from({length:58},(_,i) => <circle key={i} cx={(i*173+22)%1200} cy={(i*41+9)%93} r={i%5 === 0 ? 1.9 : 1.1} style={{animationDelay: -(i%7)+"s"}}/>)}</g>
+      <g className="scene-wind">{[[65,82],[345,67],[645,93],[920,48]].map(([x,y],i) =>
+        <g key={x} transform={`translate(${x} ${y}) scale(.78)`}><g className="leaf-stream" style={{animationDelay:(-2*i)+"s"}}><WindLeaves /></g></g>
+      )}</g>
       <circle className="sun" cx="862" cy="61" r="30" fill="#f8cf9b"/>
       <path className="moon" fill="#fff1c9" d="M880 32a29 29 0 1 0 7 49 30 30 0 0 1-7-49z"/>
       <g className="clouds" fill="none" stroke="#c0cdd4" strokeWidth="1.5" strokeLinecap="round"><path d="M137 48h76q-2-8-13-8-9-18-23-6-14-3-17 9h-23m461-20h53q-4-10-15-8-12-14-21 0h-13m329 44h64q-4-11-17-9-11-15-23-2h-13"/></g>
@@ -45,6 +49,5 @@ export function MetroScene() {
     </svg>
     <span className="sky-hint">{night ? "Switch to daylight" : "Switch to moonlight"}</span>
     </button>
-    <figcaption><span>Bengaluru · Metro study</span></figcaption>
   </figure>;
 }
