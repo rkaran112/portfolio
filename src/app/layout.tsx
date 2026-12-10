@@ -66,8 +66,8 @@ export default function RootLayout({
         <header className="mast">
           <Link href="/" className="signature">{NAME}</Link>
           <nav aria-label="Primary">
-            <Link href="/#projects">Work</Link>
-            <Link href="/#background">Background</Link>
+            <Link href="/demos">Demos</Link>
+            <Link href="/archive">Archive</Link>
             <a href={`mailto:${EMAIL}`}>Email</a>
           </nav>
         </header>

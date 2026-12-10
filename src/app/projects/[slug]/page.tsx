@@ -44,7 +44,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
   return (
     <article className="case-study sheet">
       <Link
-        href="/#projects"
+        href="/archive#projects"
         className="group inline-flex items-center gap-2 py-1.5 text-sm text-slate-600 hover:underline"
       >
         <ArrowLeft className="nudge nudge-back h-4 w-4" />

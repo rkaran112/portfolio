@@ -16,7 +16,7 @@ export default function NotFound() {
         The link may be old, or a project may have been renamed.
       </p>
       <Link
-        href="/#projects"
+        href="/archive#projects"
         className="group mt-10 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition-colors hover:bg-white/90"
       >
         <ArrowLeft className="nudge nudge-back h-4 w-4" />
