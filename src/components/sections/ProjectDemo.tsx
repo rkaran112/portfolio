@@ -1,5 +1,7 @@
 "use client";
 
+import { DataDemo } from "@/components/data-demos/DataDemo";
+import { dataChoices } from "@/components/data-demos/catalog";
 import { FenceTimeline } from "@/components/instruments/FenceTimeline";
 import { LatencyBars } from "@/components/instruments/LatencyBars";
 import { TestTicks } from "@/components/instruments/TestTicks";
@@ -11,6 +13,7 @@ import { VirtualStrip } from "@/components/instruments/VirtualStrip";
  * numbers under another project's name.
  */
 export function ProjectDemo({ slug, accent }: { slug: string; accent: string }) {
+  if (dataChoices.some(item => item.slug === slug)) return <DataDemo slug={slug} />;
   switch (slug) {
     case "lattice":
       return <VirtualStrip accent={accent} />;

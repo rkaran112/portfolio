@@ -105,6 +105,7 @@ export const flagship: Project[] = [
     slug: "customer360",
     name: "customer360",
     group: "data",
+    instrument: true,
     hook: "One checked row per customer, merged from three systems that never agreed.",
     keyPoints: [
       "I merge CRM (JSON), orders (CSV) and support tickets (XML) into one schema",
@@ -126,6 +127,7 @@ export const flagship: Project[] = [
     slug: "nova-air-pipeline",
     name: "nova-air",
     group: "data",
+    instrument: true,
     hook: "A batch pipeline that turns six months of messy airline files into numbers you can trust.",
     keyPoints: [
       "913,885 source rows across 552 daily batches, all on synthetic data",
@@ -152,6 +154,7 @@ export const flagship: Project[] = [
     slug: "p2p-process-insights",
     name: "p2p-process-insights",
     group: "data",
+    instrument: true,
     hook: "Where purchase orders and invoices wait, worked out in SQL from a real event log.",
     keyPoints: [
       "251,734 order lines and 1.6 million logged steps from the BPI Challenge 2019 log",
@@ -178,6 +181,7 @@ export const flagship: Project[] = [
     slug: "tidal",
     name: "tidal",
     group: "data",
+    instrument: true,
     hook: "A streaming pipeline that counts every event exactly once, even when a consumer is killed.",
     keyPoints: [
       "Data and consumer position move in one Postgres transaction",
@@ -456,6 +460,6 @@ export const supporting: Supporting[] = [
   {
     name: "realtime-dq-etl",
     note: "A pipeline with a data-quality gate in front of the warehouse. Only the foundation exists so far: the source database and a traffic generator.",
-    repo: { kind: "in-progress" },
+    repo: repo("realtime-dq-etl-pipeline"),
   },
 ];

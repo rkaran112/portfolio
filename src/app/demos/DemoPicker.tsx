@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ProjectDemo } from "@/components/sections/ProjectDemo";
-import { flagship } from "@/lib/content";
+import { dataChoices } from "@/components/data-demos/catalog";
+import { DataDemo } from "@/components/data-demos/DataDemo";
+import { GITHUB_URL, flagship } from "@/lib/content";
 
 const choices = [
   { slug: "relay", name: "Relay", brief: "One worker crashes during a job. Watch a second worker finish it, then see what happens when the first worker tries to save an old result." },
@@ -47,17 +49,19 @@ function ResumeDemo() {
 }
 
 export function DemoPicker() {
-  const [slug, setSlug] = useState("relay");
-  const current = choices.find(item => item.slug === slug)!;
-  const project = flagship.find(item => item.slug === slug)!;
+  const [slug, setSlug] = useState("customer360");
+  const dataChoice = dataChoices.find(item => item.slug === slug);
+  const current = dataChoice ?? choices.find(item => item.slug === slug)!;
+  const project = flagship.find(item => item.slug === slug);
   return <>
     <label htmlFor="demo-choice">Choose a project</label>
     <select id="demo-choice" value={slug} onChange={event => setSlug(event.target.value)}>
-      {choices.map(item => <option value={item.slug} key={item.slug}>{item.name}</option>)}
+      <optgroup label="Data engineering">{dataChoices.map(item => <option value={item.slug} key={item.slug}>{item.name}</option>)}</optgroup>
+      <optgroup label="Software systems">{choices.map(item => <option value={item.slug} key={item.slug}>{item.name}</option>)}</optgroup>
     </select>
     <h2>{current.name}</h2>
     <p className="demo-brief" aria-live="polite">{current.brief}</p>
-    <div key={slug} className="demo-stage">{slug === "quorum" ? <VoteDemo/> : slug === "resume-tailor" ? <ResumeDemo/> : <ProjectDemo slug={slug} accent={project.accent}/>}</div>
-    <Link href={`/projects/${slug}`}>Read the project notes</Link>
+    <div key={slug} className="demo-stage">{dataChoice ? <DataDemo slug={slug}/> : slug === "quorum" ? <VoteDemo/> : slug === "resume-tailor" ? <ResumeDemo/> : <ProjectDemo slug={slug} accent={project?.accent ?? "#b5d6ff"}/>}</div>
+    {project ? <Link href={`/projects/${slug}`}>Read the project notes</Link> : <a href={`${GITHUB_URL}/${slug}`}>Read the project on GitHub</a>}
   </>;
 }
